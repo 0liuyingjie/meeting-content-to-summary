@@ -1,0 +1,119 @@
+{
+  "name": "Meeting Content to Summary",
+  "id": "meeting-content-to-summary",
+  "version": "1.0.0",
+  "description": "从Excel读取会议内容并总结为自然语言格式，包含开始时间、结束时间、主题、必需和可选与会者信息。",
+  "keywords": ["会议", "Excel", "总结", "日程", "Meeting", "Excel", "Summary"],
+  "author": "User",
+  "license": "MIT",
+  "mcp": {
+    "server": {
+      "type": "python",
+      "entryPoint": "scripts.mcp_server",
+      "endpoint": "/mcp"
+    },
+    "tools": [
+      {
+        "name": "read_meeting_excel",
+        "description": "读取Excel文件中的会议数据并生成自然语言总结。处理Excel中的多个会议，输出每个会议的格式描述。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filePath": {
+              "type": "string",
+              "description": "Excel文件路径，支持.xlsx和.xls格式"
+            },
+            "dateFormat": {
+              "type": "string",
+              "description": "日期格式（可选），默认自动识别"
+            },
+            "outputLanguage": {
+              "type": "string",
+              "description": "输出语言：zh（中文，默认）或 en（英文）"
+            }
+          },
+          "required": ["filePath"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean",
+              "description": "是否成功处理"
+            },
+            "meetingCount": {
+              "type": "integer",
+              "description": "会议数量"
+            },
+            "summaries": {
+              "type": "array",
+              "description": "会议总结列表",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "description": "会议主题"
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "开始时间"
+                  },
+                  "endTime": {
+                    "type": "string",
+                    "description": "结束时间"
+                  },
+                  "requiredAttendees": {
+                    "type": "string",
+                    "description": "必需与会者"
+                  },
+                  "optionalAttendees": {
+                    "type": "string",
+                    "description": "可选与会者"
+                  },
+                  "naturalLanguage": {
+                    "type": "string",
+                    "description": "自然语言描述"
+                  }
+                }
+              }
+            },
+            "error": {
+              "type": "string",
+              "description": "错误信息"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "copilotStudio": {
+    "displayName": "会议内容总结",
+    "description": "从Excel读取会议并生成自然语言总结",
+    "category": "Productivity",
+    "icon": "📅",
+    "triggers": [
+      {
+        "type": "conversation",
+        "patterns": [
+          "读取会议Excel",
+          "总结会议内容",
+          "从Excel提取会议信息",
+          "会议数据处理"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "process_meeting_excel",
+        "name": "处理会议Excel文件",
+        "description": "读取Excel文件中的会议数据并生成自然语言总结"
+      }
+    ]
+  },
+  "configuration": {
+    "requiredEnvVars": [],
+    "optionalEnvVars": [],
+    "permissions": []
+  }
+}
